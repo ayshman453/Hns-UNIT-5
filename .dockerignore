@@ -1,0 +1,10 @@
+.git
+__pycache__
+*.pyc
+.github
+CLAUDE.md
+README.md
+preprocessing.ipynb
+*.csv
+Placement_Prediction.py
+Salary_prediction.py

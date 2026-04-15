@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  docker-build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t placement-prediction .
+
+      - name: Start container
+        run: docker run -d -p 5000:5000 --name app placement-prediction
+
+      - name: Wait for app startup
+        run: sleep 5
+
+      - name: Health check - landing page
+        run: curl -f http://localhost:5000/
+
+      - name: Health check - about page
+        run: curl -f http://localhost:5000/about
+
+      - name: Health check - prediction form
+        run: curl -f http://localhost:5000/index
+
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs app
+
+      - name: Stop container
+        if: always()
+        run: docker stop app || true

@@ -1,7 +1,7 @@
-Flask
-Scikit-Learn
-Pandas
-Pickle
-Numpy
+flask
+scikit-learn==1.3.2
+pandas
+numpy
 matplotlib
-Seaborn
+seaborn
+gunicorn
